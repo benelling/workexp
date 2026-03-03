@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 미래내일 일경험</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-light: #2c5282;
+      --navy-dark: #0f2744;
+      --gold: #c9a227;
+      --gold-light: #e5c84a;
+      --gold-dark: #9a7b1a;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-700);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* 헤더 */
+    .header {
+      background: var(--white);
+      padding: 1.25rem 2rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .header-logo-link {
+      display: block;
+      line-height: 0;
+    }
+    .header-logo {
+      display: block;
+      height: 40px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* 메인 비주얼 */
+    .hero {
+      width: 100%;
+      min-height: 420px;
+      background: var(--gray-50);
+      padding: 2.5rem 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-inner {
+      display: flex;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 380px;
+      align-items: flex-start;
+    }
+    .hero-left {
+      flex: 1;
+      background: var(--gray-50);
+      padding: 2.5rem 3rem 2.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .hero-left-content {
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+    }
+    .hero-right {
+      flex: 1;
+      background: var(--gray-50);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+    }
+    .hero-right img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      object-position: top center;
+    }
+    .hero-hashtags {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      margin-bottom: 0.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+    .hero-divider {
+      width: 92%;
+      height: 1px;
+      background: var(--gray-700);
+      margin-bottom: 1.75rem;
+    }
+    .hero-divider-last {
+      margin-bottom: 0.5rem;
+    }
+    .hero .year-badge {
+      display: block;
+      color: var(--gray-700);
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 {
+      font-size: 3.75rem;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .hero-description {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gray-700);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    .hero-description .highlight {
+      color: #E8A74A;
+      font-weight: 600;
+      font-size: 1.75rem;
+    }
+    .hero-footer {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      margin-top: 0.25rem;
+    }
+    .hero-left-content > .hero-divider:last-of-type {
+      margin-bottom: 0.5rem;
+    }
+
+    /* 공통 섹션 */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    /* 사업 소개 */
+    .intro-text {
+      color: var(--gray-700);
+      margin-bottom: 1rem;
+    }
+    .intro-text p + p {
+      margin-top: 0.75rem;
+    }
+    .intro-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .intro-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .intro-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* 사전신청 CTA */
+    .cta-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-300);
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 2rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    .cta-box p {
+      margin-bottom: 1rem;
+      color: var(--gray-700);
+    }
+    .btn-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-form:hover {
+      background: var(--navy-light);
+    }
+    .btn-form:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* 공지사항 */
+    .notice-list {
+      list-style: none;
+    }
+    .notice-date {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      min-width: 5rem;
+    }
+    .notice-title {
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    /* FAQ */
+    .faq-list {
+      list-style: none;
+    }
+    .faq-item {
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--gray-50);
+      cursor: default;
+      font-size: 0.95rem;
+    }
+    .faq-a {
+      padding: 1rem 1.25rem;
+      color: var(--gray-700);
+      border-top: 1px solid var(--gray-100);
+      font-size: 0.9rem;
+    }
+
+    /* 푸터 */
+    .footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 2rem 1rem;
+        min-height: auto;
+      }
+      .hero-inner {
+        flex-direction: column;
+        min-height: auto;
+      }
+      .hero-left {
+        padding: 2.5rem 1.5rem;
+      }
+      .hero-right {
+        min-height: 260px;
+        padding: 1rem;
+      }
+      .hero-right img {
+        max-height: 280px;
+      }
+      .hero-divider {
+        width: 80%;
+      }
+      .hero .year-badge {
+        font-size: 1.75rem;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      .hero-description {
+        font-size: 1.1rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .header, .section {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .hero {
+        padding: 1.5rem 1rem;
+      }
+      .hero-left {
+        padding: 2rem 1.25rem;
+      }
+      .hero-right {
+        min-height: 220px;
+        padding: 0.75rem;
+      }
+      .hero-right img {
+        max-height: 240px;
+      }
+      .hero-divider {
+        width: 75%;
+      }
+      .hero .year-badge {
+        font-size: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+      .hero-description {
+        font-size: 0.95rem;
+      }
+      .notice-list li {
+        list-style: none;
+        gap: 0.25rem;
+      }
+    }
+
+    /* Floating Apply Button */
+    .floating-apply-btn {
+      position: fixed;
+      right: 28px;
+      bottom: 28px; /* 기본 위치는 정상 */
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.95rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--navy);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    /* Hover 시 색상 반전 */
+    .floating-apply-btn:hover {
+      background: var(--white);
+      color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 클릭 시 */
+    .floating-apply-btn:active {
+      transform: translateY(0);
+    }
+
+
+    /* 공지사항 */
+    .notice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notice-more {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: none;
+      transition: 0.2s;
+    }
+
+    .notice-more:hover {
+      color: var(--gold-dark);
+      border-color: var(--gold-dark);
+    }
+
+    /* 공지 아코디언 */
+    .notice-item {
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .notice-summary {
+      display: flex;
+      gap: 0.75rem;
+      padding: 1rem 0;
+      cursor: pointer;
+    }
+
+    .notice-date {
+      min-width: 95px;
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .notice-summary-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .notice-summary:hover .notice-title {
+      color: var(--navy-light);
+    }
+
+    .notice-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .notice-item.active .notice-content {
+      max-height: 300px;
+      padding: 0.75rem 0 1rem 95px;
+    }
+    /* 열렸을 때 강조 */
+    .notice-item.active {
+      background: var(--gray-50);
+      border-radius: 6px;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      transition: background 0.2s ease;
+    }
+
+    .notice-item.active .notice-title {
+      color: var(--navy-light);
+      font-weight: 600;
+    }
+
+    .notion-wrapper {
+      margin-top: 1rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .notion-wrapper iframe {
+      width: 100%;
+      height: 400px;
+      background: white;
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="header">
+    <div class="header-inner">
+      <a href="#top" class="header-logo-link" aria-label="페이지 최상단으로 이동">
+        <img src="assets/logo_hopereborn.png" alt="사회적협동조합 희망리본" class="header-logo">
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-left-content">
+        <div class="hero-hashtags">
+          <span>#고용노동부</span>
+          <span>#희망리본</span>
+        </div>
+        <div class="hero-divider"></div>
+        <span class="year-badge">2026</span>
+        <h1>미래내일 일경험</h1>
+        <div class="hero-divider"></div>
+        <div class="hero-description">
+          청년의 <span class="highlight">내일</span>을 준비하는 실무 경험,<br>
+          <span class="highlight">미래</span>를 향한 첫걸음!
+        </div>
+        <div class="hero-divider hero-divider-last"></div>
+        <div class="hero-footer">
+          본 사업은 고용노동부가 주관하고, 희망리본이 함께합니다.
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="assets/hero_image.png" alt="함께 일하는 팀">
+    </div>
+    </div>
+  </section>
+
+  <section class="section" id="intro">
+    <h2 class="section-title">사업 소개</h2>
+    <div class="intro-text">
+      <p><strong>미래내일 일경험</strong>은 청년들이 다양한 직무를 체험하고 진로를 탐색할 수 있도록 지원하는 사업입니다.</p>
+      <p>기업에서의 현장 체험, 멘토링 등을 통해 취업 역량을 높이고, 미래 설계에 실질적인 도움을 드립니다.</p>
+      <ul class="intro-list">
+        <li>현장 일경험(인턴십) 기회 제공</li>
+        <li>맞춤형 멘토링 및 역량 강화</li>
+        <li>참여 기관·청년 연계 지원</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <h2 class="section-title">사전신청</h2>
+    <div class="cta-box">
+      <p>2026 미래내일 일경험 참여를 원하시면 아래 버튼을 통해 사전신청을 진행해주세요.</p>
+      <a href="https://forms.gle/z7S7oAykiZ1k7rSC9" class="btn-form" target="_blank" rel="noopener noreferrer">
+        사전신청 바로가기 →
+      </a>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--gray-600);">※ 사전신청은 일경험 참여 확정을 의미하지 않습니다. 신청내역 확인 후 별도 안내 예정입니다.</p>
+    <div class="cta-box">
+      <p>기업은 아래 매뉴얼을 우선 확인 후 연락주시면 상세히 안내드리겠습니다.</p>
+      <a href="https://www.canva.com/design/DAG_sNFoF7E/nbJiLnasoOlPzUVeHOhYlQ/edit?utm_content=DAG_sNFoF7E&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" class="btn-form" target="_blank" rel="noopener noreferrer">
+        기업 운영매뉴얼 확인 →
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="notice">
+
+    <!-- <h2 class="section-title">공지사항</h2>
+      <div class="notion-wrapper">
+        <iframe src="https://benelling.notion.site/ebd//30c32fc04bdd8024b69fd5cf0d4ec724?v=30c32fc04bdd809ab746000cf9b6ddf8" frameborder="0" allowfullscreen />
+      </div> -->
+    
+
+
+    <div class="notice-header">
+      <h2 class="section-title">공지사항</h2>
+      <a href="https://www.band.us/band/98450911/notices" class="notice-more" target="_blank" rel="noopener noreferrer">＋더보기</a>
+    </div>
+    <ul class="notice-list">
+      <li class="notice-item">
+        <div class="notice-summary">
+          <div class="notice-summary-left">
+            <span class="notice-date">2026.02.11</span>
+            <span class="notice-title">2026 미래내일 일경험 사업 안내 페이지 오픈</span>
+          </div>
+        </div>
+        <div class="notice-content">
+          2026 미래내일 일경험 사업 안내 페이지가 오픈되었습니다.
+          사업 개요 및 일정은 본 페이지를 통해 확인하실 수 있습니다.
+        </div>
+      </li>
+      <li class="notice-item">
+        <div class="notice-summary">
+          <div class="notice-summary-left">
+            <span class="notice-date">2026.02.12</span>
+            <span class="notice-title">사전신청 접수 시작</span>
+          </div>  
+        </div>
+        <div class="notice-content">
+          2026 미래내일 일경험 사전신청이 시작되었습니다.
+          많은 관심과 참여 부탁드립니다.
+        </div>
+      </li>
+      <li class="notice-item">
+        <div class="notice-summary">
+          <div class="notice-summary-left">
+            <span class="notice-date">2026.02.13</span>
+            <span class="notice-title">참여자 선정 및 개별 안내 예정</span>
+          </div>
+        </div>
+        <div class="notice-content">
+          참여자 선정 결과가 공지되었습니다.
+          선정된 참여자에게는 개별 연락을 통한한 안내 예정입니다.
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="faq">
+    <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <div class="faq-q">Q. 참여 대상은 어떻게 되나요?</div>
+        <div class="faq-a">청년 취업·창업 지원 대상에 해당하는 만 18세 이상 청년을 대상으로 합니다. 세부 자격 요건은 사전신청 시 안내됩니다.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Q. 일경험 기간은 얼마나 되나요?</div>
+        <div class="faq-a">참여 기관별로 상이하며, 일반적으로 수 주~수 개월 단위로 운영됩니다. 선정 후 개별 안내드립니다.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Q. 사전신청 후 절차는 어떻게 되나요?</div>
+        <div class="faq-a">사전신청 접수 후 서류 검토 및 선정을 거쳐, 선정자에게 개별 연락을 드립니다. 이후 오리엔테이션 및 배치가 진행됩니다.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Q. 문의는 어디로 하면 되나요?</div>
+        <div class="faq-a">사업 담당 부서 또는 공식 홈페이지·고객센터를 통해 문의해 주시면 됩니다. 연락처는 추후 공지 예정입니다.</div>
+      </li>
+    </ul>
+
+      <!-- Floating Apply Button -->
+      <a href="https://forms.gle/z7S7oAykiZ1k7rSC9"
+        class="floating-apply-btn"
+        target="_blank"
+        rel="noopener noreferrer">
+        사전신청 →
+      </a>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>2026 미래내일 일경험 사업 안내 | 사업 내용 및 일정은 변경될 수 있습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 텍스트 콘텐츠 높이에 이미지 높이 맞추기
+    function adjustHeroImageHeight() {
+      const leftContent = document.querySelector('.hero-left-content');
+      const rightImage = document.querySelector('.hero-right img');
+      
+      if (leftContent && rightImage) {
+        const contentHeight = leftContent.offsetHeight;
+        rightImage.style.height = contentHeight + 'px';
+      }
+    }
+    
+    // 페이지 로드 시 및 리사이즈 시 실행
+    window.addEventListener('load', adjustHeroImageHeight);
+    window.addEventListener('resize', adjustHeroImageHeight);
+
+    
+    // 푸터 위치에 따라 플로팅 버튼 위치 조정
+    const floatingBtn = document.querySelector('.floating-apply-btn');
+    const footer = document.querySelector('.footer');
+
+  function adjustFloatingButton() {
+    if (!floatingBtn || !footer) return;
+
+    const footerRect = footer.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    // footer가 화면에 들어오기 시작하면
+    if (footerRect.top < windowHeight) {
+      const overlap = windowHeight - footerRect.top;
+      floatingBtn.style.bottom = 28 + overlap + 'px';
+    } else {
+      floatingBtn.style.bottom = '28px';
+    }
+  }
+
+  window.addEventListener('scroll', adjustFloatingButton);
+  window.addEventListener('resize', adjustFloatingButton);
+
+  // 공지사항 아코디언
+  const noticeItems = document.querySelectorAll('.notice-item');
+  
+  noticeItems.forEach(item => {
+    const summary = item.querySelector('.notice-summary');
+    summary.addEventListener('click', () => {
+
+      // 다른 항목 닫기
+      noticeItems.forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.classList.remove('active');
+        }
+      });
+
+      item.classList.toggle('active');
+    });
+  });
+  </script>
+
+</body>
+</html>
